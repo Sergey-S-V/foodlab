@@ -1,0 +1,12 @@
+<configuration>
+  <springProperty name="role" source="app.role" defaultValue="api"/>
+  <property name="dir" value="${LOG_DIR:-./logs}"/>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>%d %-5level [%X{traceId}] %logger{25} - %msg%n</pattern></encoder></appender>
+  <!-- JSON связывает события заказа с traceId в Kibana и Tempo. Размер логов ограничен. -->
+  <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${dir}/${role}-${HOSTNAME:-local}.json</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy"><fileNamePattern>${dir}/${role}-${HOSTNAME:-local}.%d{yyyy-MM-dd}.%i.json</fileNamePattern><maxFileSize>20MB</maxFileSize><maxHistory>2</maxHistory><totalSizeCap>200MB</totalSizeCap></rollingPolicy>
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder"><customFields>{"service":"foodlab-${role}"}</customFields></encoder>
+  </appender>
+  <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="JSON"/></root>
+</configuration>

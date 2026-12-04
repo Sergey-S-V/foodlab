@@ -1,0 +1,64 @@
+jenkins:
+  systemMessage: "FoodLab: локальный CI/CD."
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${GITEA_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: gitea-local
+              username: student
+              password: "${GITEA_PASSWORD}"
+          - string:
+              scope: GLOBAL
+              id: sonar-token
+              secret: "${SONAR_TOKEN}"
+unclassified:
+  giteaServers:
+    servers:
+      - displayName: Local Gitea
+        serverUrl: http://gitea:3000
+        aliasUrl: http://localhost:3001
+        manageHooks: false
+  location:
+    url: http://localhost:8082/
+  sonarGlobalConfiguration:
+    installations:
+      - name: LocalSonar
+        serverUrl: http://sonarqube:9000
+        credentialsId: sonar-token
+jobs:
+  - script: |
+      multibranchPipelineJob('foodlab') {
+        displayName('FoodLab · branches and pull requests')
+        // Явный XML избегает зависимости от динамических Job DSL aliases плагина.
+        configure { node ->
+          node / sources / data << 'jenkins.branch.BranchSource' {
+            source(class: 'org.jenkinsci.plugin.gitea.GiteaSCMSource') {
+              id('foodlab-local')
+              serverUrl('http://gitea:3000')
+              credentialsId('gitea-local')
+              repoOwner('student')
+              repository('foodlab')
+              traits {
+                'org.jenkinsci.plugin.gitea.BranchDiscoveryTrait' { strategyId(3) }
+                'org.jenkinsci.plugin.gitea.OriginPullRequestDiscoveryTrait' { strategyId(1) }
+              }
+            }
+            strategy(class: 'jenkins.branch.DefaultBranchPropertyStrategy') { properties(class: 'empty-list') }
+          }
+        }
+        factory { workflowBranchProjectFactory { scriptPath('Jenkinsfile') } }
+        orphanedItemStrategy { discardOldItems { numToKeep(10) } }
+        triggers { periodicFolderTrigger { interval('1m') } }
+      }

@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-10-08T12:13:14.4459278Z",
+  "system": {
+    "projectionLagSeconds": 0.0,
+    "readOrders": 26926,
+    "outboxPending": 0,
+    "statuses": [
+      {
+        "status": "DELIVERED",
+        "count": 26926
+      }
+    ]
+  },
+  "rabbitQueues": [
+    {
+      "name": "courier.jobs",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0
+    },
+    {
+      "name": "foodlab.dlq",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0
+    },
+    {
+      "name": "kitchen.jobs",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0
+    }
+  ]
+}

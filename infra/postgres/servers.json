@@ -1,0 +1,1 @@
+{"Servers":{"1":{"Name":"FoodLab PostgreSQL","Group":"Local","Host":"postgres","Port":5432,"MaintenanceDB":"foodlab","Username":"foodlab","SSLMode":"prefer"}}}

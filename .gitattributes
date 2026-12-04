@@ -1,0 +1,3 @@
+# Linux Docker/Jenkins config и source всегда LF, PowerShell UTF-8 BOM хранится как создан.
+* text=auto eol=lf
+*.ps1 text eol=crlf

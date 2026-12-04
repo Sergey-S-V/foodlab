@@ -1,0 +1,9 @@
+configuration-as-code
+workflow-aggregator
+git
+gitea
+credentials-binding
+job-dsl
+junit
+sonar
+pipeline-stage-view

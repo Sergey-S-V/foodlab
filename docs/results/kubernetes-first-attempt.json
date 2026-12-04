@@ -1,0 +1,223 @@
+{
+  "id": "63423b43-99da-479a-b6e3-edf5fc8257d4",
+  "config": {
+    "rate": 1000,
+    "duration": 30,
+    "scenario": "mixed",
+    "vus": 300
+  },
+  "startedAt": 1791461348830,
+  "status": "failed",
+  "errors": 0,
+  "checkFailures": 0,
+  "dropped": 1906,
+  "series": [
+    {
+      "second": 1,
+      "rps": 685,
+      "p95": 164.798844,
+      "errors": 0
+    },
+    {
+      "second": 2,
+      "rps": 696,
+      "p95": 552.358047,
+      "errors": 0
+    },
+    {
+      "second": 3,
+      "rps": 821,
+      "p95": 526.300833,
+      "errors": 0
+    },
+    {
+      "second": 4,
+      "rps": 561,
+      "p95": 482.083087,
+      "errors": 0
+    },
+    {
+      "second": 5,
+      "rps": 881,
+      "p95": 539.295057,
+      "errors": 0
+    },
+    {
+      "second": 6,
+      "rps": 892,
+      "p95": 695.254152,
+      "errors": 0
+    },
+    {
+      "second": 7,
+      "rps": 1134,
+      "p95": 331.019268,
+      "errors": 0
+    },
+    {
+      "second": 8,
+      "rps": 660,
+      "p95": 445.172357,
+      "errors": 0
+    },
+    {
+      "second": 9,
+      "rps": 1078,
+      "p95": 611.485856,
+      "errors": 0
+    },
+    {
+      "second": 10,
+      "rps": 1096,
+      "p95": 218.060597,
+      "errors": 0
+    },
+    {
+      "second": 11,
+      "rps": 934,
+      "p95": 221.964036,
+      "errors": 0
+    },
+    {
+      "second": 12,
+      "rps": 928,
+      "p95": 304.773268,
+      "errors": 0
+    },
+    {
+      "second": 13,
+      "rps": 786,
+      "p95": 337.525441,
+      "errors": 0
+    },
+    {
+      "second": 14,
+      "rps": 1152,
+      "p95": 307.825434,
+      "errors": 0
+    },
+    {
+      "second": 15,
+      "rps": 816,
+      "p95": 231.071173,
+      "errors": 0
+    },
+    {
+      "second": 16,
+      "rps": 1071,
+      "p95": 217.795926,
+      "errors": 0
+    },
+    {
+      "second": 17,
+      "rps": 1146,
+      "p95": 202.929977,
+      "errors": 0
+    },
+    {
+      "second": 18,
+      "rps": 1024,
+      "p95": 83.885218,
+      "errors": 0
+    },
+    {
+      "second": 19,
+      "rps": 952,
+      "p95": 80.496699,
+      "errors": 0
+    },
+    {
+      "second": 20,
+      "rps": 725,
+      "p95": 352.634567,
+      "errors": 0
+    },
+    {
+      "second": 21,
+      "rps": 926,
+      "p95": 362.086852,
+      "errors": 0
+    },
+    {
+      "second": 22,
+      "rps": 1031,
+      "p95": 294.772018,
+      "errors": 0
+    },
+    {
+      "second": 23,
+      "rps": 890,
+      "p95": 610.915902,
+      "errors": 0
+    },
+    {
+      "second": 24,
+      "rps": 1103,
+      "p95": 472.993571,
+      "errors": 0
+    },
+    {
+      "second": 25,
+      "rps": 723,
+      "p95": 179.994126,
+      "errors": 0
+    },
+    {
+      "second": 26,
+      "rps": 1182,
+      "p95": 180.186524,
+      "errors": 0
+    },
+    {
+      "second": 27,
+      "rps": 895,
+      "p95": 208.421059,
+      "errors": 0
+    },
+    {
+      "second": 28,
+      "rps": 1081,
+      "p95": 334.400055,
+      "errors": 0
+    },
+    {
+      "second": 29,
+      "rps": 1058,
+      "p95": 142.46748,
+      "errors": 0
+    },
+    {
+      "second": 30,
+      "rps": 989,
+      "p95": 147.823666,
+      "errors": 0
+    },
+    {
+      "second": 31,
+      "rps": 176,
+      "p95": 169.331894,
+      "errors": 0
+    }
+  ],
+  "logs": [
+    "time=\"2026-10-08T12:09:10Z\" level=warning msg=\"Insufficient VUs, reached 300 active VUs and cannot initialize more\" executor=constant-arrival-rate scenario=load",
+    "time=\"2026-10-08T12:09:39Z\" level=error msg=\"thresholds on metrics 'dropped_iterations, http_req_duration' have been crossed\""
+  ],
+  "finishedAt": 1791461379713,
+  "exitCode": 99,
+  "summary": {
+    "scenario": "mixed",
+    "requestedRps": 1000,
+    "durationSeconds": 30,
+    "requests": 28092,
+    "achievedRps": 934.3110082435948,
+    "errorRate": 0,
+    "checkFailures": 0,
+    "p95Ms": 381.7078122499997,
+    "p99Ms": 611.2978900400001,
+    "droppedIterations": 1906,
+    "thresholdsPassed": false,
+    "status": "failed",
+    "note": "Успех требует ошибок <1%, checks >99%, p95 <250мс, p99 <750мс и dropped=0. Сравните achievedRps с requestedRps."
+  }
+}

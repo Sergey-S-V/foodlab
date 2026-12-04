@@ -1,0 +1,214 @@
+name: foodlab
+x-app: &app
+  image: foodlab/backend:local
+  build: ./backend
+  restart: unless-stopped
+  environment: &app-env
+    DB_URL: jdbc:postgresql://postgres:5432/foodlab?reWriteBatchedInserts=true
+    REDIS_HOST: redis
+    RABBIT_HOST: rabbitmq
+    KAFKA_SERVERS: kafka:9092
+    OTLP_ENDPOINT: http://tempo:4318/v1/traces
+    LOG_DIR: /logs
+  volumes: [app-logs:/logs]
+  mem_limit: 640m
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    rabbitmq: {condition: service_healthy}
+    kafka: {condition: service_healthy}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_USER: foodlab, POSTGRES_PASSWORD: foodlab, POSTGRES_DB: foodlab}
+    command: [postgres, -c, max_connections=180, -c, shared_buffers=256MB]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pg-data:/var/lib/postgresql/data, ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/extra.sql:ro]
+    healthcheck: {test: [CMD-SHELL, "pg_isready -U foodlab"], interval: 5s, retries: 30}
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --maxmemory, 256mb, --maxmemory-policy, allkeys-lru, --appendonly, "yes"]
+    volumes: [redis-data:/data]
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, retries: 20}
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    environment: {RABBITMQ_DEFAULT_USER: foodlab, RABBITMQ_DEFAULT_PASS: foodlab}
+    ports: ["127.0.0.1:15672:15672", "127.0.0.1:5672:5672"]
+    volumes: [rabbit-data:/var/lib/rabbitmq, ./infra/rabbit-enabled:/etc/rabbitmq/enabled_plugins:ro]
+    healthcheck: {test: [CMD, rabbitmq-diagnostics, -q, ping], interval: 10s, retries: 30}
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.9.0
+    environment: {ZOOKEEPER_CLIENT_PORT: 2181, ZOOKEEPER_TICK_TIME: 2000}
+    volumes: [zk-data:/var/lib/zookeeper/data, zk-log:/var/lib/zookeeper/log]
+    mem_limit: 512m
+  kafka:
+    # Kafka 3.9 специально сохранена ради ZooKeeper; Kafka 4 использует KRaft.
+    image: confluentinc/cp-kafka:7.9.0
+    depends_on: [zookeeper]
+    ports: ["127.0.0.1:19092:19092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:19092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck: {test: [CMD-SHELL, "kafka-topics --bootstrap-server localhost:9092 --list"], interval: 10s, timeout: 10s, retries: 40}
+  api1:
+    <<: *app
+    environment: {<<: *app-env, APP_ROLE: api}
+  api2:
+    <<: *app
+    environment: {<<: *app-env, APP_ROLE: api}
+  worker:
+    <<: *app
+    environment: {<<: *app-env, APP_ROLE: worker}
+  projector:
+    <<: *app
+    environment: {<<: *app-env, APP_ROLE: projector}
+  web:
+    image: foodlab/web:local
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [api1, api2, loadlab]
+  loadlab:
+    image: foodlab/loadlab:local
+    build: ./loadlab
+    environment: {TARGET_URL: "http://web", REPORT_DIR: /reports}
+    volumes: [./reports:/reports]
+    mem_limit: 1g
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    profiles: [observe]
+    ports: ["127.0.0.1:8081:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: foodlab-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    mem_limit: 512m
+  pgadmin:
+    image: dpage/pgadmin4:9.9
+    profiles: [observe]
+    # .local отклоняется валидатором pgAdmin; email используется только как локальный логин.
+    environment: {PGADMIN_DEFAULT_EMAIL: admin@example.com, PGADMIN_DEFAULT_PASSWORD: foodlab}
+    ports: ["127.0.0.1:5050:80"]
+    volumes: [./infra/postgres/servers.json:/pgadmin4/servers.json:ro]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [observe]
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=2d, --web.enable-lifecycle]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: [./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro, prom-data:/prometheus]
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.77.0
+    profiles: [observe]
+    environment: {REDIS_ADDR: "redis://redis:6379"}
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.17.1
+    profiles: [observe]
+    environment: {DATA_SOURCE_NAME: "postgresql://foodlab:foodlab@postgres:5432/foodlab?sslmode=disable"}
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.51.0
+    profiles: [observe]
+    privileged: true
+    volumes: [/:/rootfs:ro, /var/run:/var/run:ro, /sys:/sys:ro, /var/lib/docker:/var/lib/docker:ro]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [observe]
+    environment: {GF_SECURITY_ADMIN_USER: admin, GF_SECURITY_ADMIN_PASSWORD: foodlab}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: [grafana-data:/var/lib/grafana, ./infra/grafana/provisioning:/etc/grafana/provisioning:ro, ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro]
+  tempo:
+    image: grafana/tempo:2.8.2
+    profiles: [observe]
+    command: [-config.file=/etc/tempo.yml]
+    environment: {GOMEMLIMIT: 768MiB}
+    mem_limit: 1g
+    volumes: [./infra/tempo.yml:/etc/tempo.yml:ro, tempo-data:/var/tempo]
+    ports: ["127.0.0.1:4318:4318"]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.2
+    profiles: [logs]
+    environment: {discovery.type: single-node, xpack.security.enabled: "false", ES_JAVA_OPTS: "-Xms512m -Xmx512m"}
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: [es-data:/usr/share/elasticsearch/data]
+    mem_limit: 1500m
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.19.2
+    profiles: [logs]
+    environment: {LS_JAVA_OPTS: "-Xms256m -Xmx256m", XPACK_MONITORING_ENABLED: "false"}
+    volumes: [./infra/logstash/pipeline.conf:/usr/share/logstash/pipeline/logstash.conf:ro, app-logs:/logs:ro, logstash-data:/usr/share/logstash/data]
+    depends_on: [elasticsearch]
+    mem_limit: 768m
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.2
+    profiles: [logs]
+    environment: {ELASTICSEARCH_HOSTS: "http://elasticsearch:9200", XPACK_SECURITY_ENABLED: "false"}
+    ports: ["127.0.0.1:5601:5601"]
+    depends_on: [elasticsearch]
+    mem_limit: 1g
+  gitea:
+    image: gitea/gitea:1.24.6
+    profiles: [ci]
+    ports: ["127.0.0.1:3001:3000"]
+    environment:
+      GITEA__server__ROOT_URL: http://localhost:3001/
+      GITEA__server__DOMAIN: localhost
+      GITEA__server__HTTP_PORT: 3000
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__webhook__ALLOWED_HOST_LIST: "jenkins,localhost,127.0.0.1"
+    volumes: [gitea-data:/data]
+  jenkins:
+    image: foodlab/jenkins:local
+    build: ./infra/jenkins
+    profiles: [ci]
+    user: root
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Xmx768m
+      CASC_JENKINS_CONFIG: /var/jenkins_config/casc.yml
+      MAVEN_OPTS: -Dmaven.repo.local=/var/jenkins_home/.m2/repository
+      GITEA_PASSWORD: ${GITEA_PASSWORD:-foodlab-admin-2026}
+      SONAR_TOKEN: ${SONAR_TOKEN:-not-configured}
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: [jenkins-data:/var/jenkins_home, /var/run/docker.sock:/var/run/docker.sock, ./infra/jenkins/casc.yml:/var/jenkins_config/casc.yml:ro]
+    mem_limit: 1500m
+  sonarqube:
+    image: sonarqube:25.9.0.112764-community
+    profiles: [ci]
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://postgres:5432/sonar
+      SONAR_JDBC_USERNAME: foodlab
+      SONAR_JDBC_PASSWORD: foodlab
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: [sonar-data:/opt/sonarqube/data, sonar-extensions:/opt/sonarqube/extensions]
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 2500m
+volumes:
+  pg-data: {}
+  redis-data: {}
+  rabbit-data: {}
+  zk-data: {}
+  zk-log: {}
+  kafka-data: {}
+  app-logs: {}
+  prom-data: {}
+  grafana-data: {}
+  tempo-data: {}
+  es-data: {}
+  logstash-data: {}
+  gitea-data: {}
+  jenkins-data: {}
+  sonar-data: {}
+  sonar-extensions: {}

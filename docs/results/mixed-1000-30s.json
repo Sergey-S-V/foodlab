@@ -1,0 +1,220 @@
+{
+  "id": "089e70cd-b3c5-4f45-b1d6-660a6969b999",
+  "config": {
+    "rate": 1000,
+    "duration": 30,
+    "scenario": "mixed",
+    "vus": 300
+  },
+  "startedAt": 1791459565866,
+  "status": "passed",
+  "errors": 0,
+  "checkFailures": 0,
+  "dropped": 0,
+  "series": [
+    {
+      "second": 0,
+      "rps": 18,
+      "p95": 12.578506,
+      "errors": 0
+    },
+    {
+      "second": 1,
+      "rps": 996,
+      "p95": 22.935498,
+      "errors": 0
+    },
+    {
+      "second": 2,
+      "rps": 992,
+      "p95": 48.408803,
+      "errors": 0
+    },
+    {
+      "second": 3,
+      "rps": 991,
+      "p95": 72.188391,
+      "errors": 0
+    },
+    {
+      "second": 4,
+      "rps": 1022,
+      "p95": 56.530086,
+      "errors": 0
+    },
+    {
+      "second": 5,
+      "rps": 945,
+      "p95": 90.020602,
+      "errors": 0
+    },
+    {
+      "second": 6,
+      "rps": 1034,
+      "p95": 89.233967,
+      "errors": 0
+    },
+    {
+      "second": 7,
+      "rps": 1014,
+      "p95": 52.201387,
+      "errors": 0
+    },
+    {
+      "second": 8,
+      "rps": 991,
+      "p95": 93.70396,
+      "errors": 0
+    },
+    {
+      "second": 9,
+      "rps": 983,
+      "p95": 70.579505,
+      "errors": 0
+    },
+    {
+      "second": 10,
+      "rps": 1034,
+      "p95": 44.995558,
+      "errors": 0
+    },
+    {
+      "second": 11,
+      "rps": 1001,
+      "p95": 76.590197,
+      "errors": 0
+    },
+    {
+      "second": 12,
+      "rps": 997,
+      "p95": 21.108326,
+      "errors": 0
+    },
+    {
+      "second": 13,
+      "rps": 989,
+      "p95": 25.062603,
+      "errors": 0
+    },
+    {
+      "second": 14,
+      "rps": 998,
+      "p95": 58.360457,
+      "errors": 0
+    },
+    {
+      "second": 15,
+      "rps": 983,
+      "p95": 68.375274,
+      "errors": 0
+    },
+    {
+      "second": 16,
+      "rps": 1029,
+      "p95": 63.83307,
+      "errors": 0
+    },
+    {
+      "second": 17,
+      "rps": 989,
+      "p95": 35.433605,
+      "errors": 0
+    },
+    {
+      "second": 18,
+      "rps": 1009,
+      "p95": 29.320645,
+      "errors": 0
+    },
+    {
+      "second": 19,
+      "rps": 1002,
+      "p95": 29.028869,
+      "errors": 0
+    },
+    {
+      "second": 20,
+      "rps": 997,
+      "p95": 25.546385,
+      "errors": 0
+    },
+    {
+      "second": 21,
+      "rps": 999,
+      "p95": 30.7396,
+      "errors": 0
+    },
+    {
+      "second": 22,
+      "rps": 990,
+      "p95": 112.218571,
+      "errors": 0
+    },
+    {
+      "second": 23,
+      "rps": 1017,
+      "p95": 36.26621,
+      "errors": 0
+    },
+    {
+      "second": 24,
+      "rps": 955,
+      "p95": 60.549813,
+      "errors": 0
+    },
+    {
+      "second": 25,
+      "rps": 811,
+      "p95": 188.464961,
+      "errors": 0
+    },
+    {
+      "second": 26,
+      "rps": 1227,
+      "p95": 153.600685,
+      "errors": 0
+    },
+    {
+      "second": 27,
+      "rps": 956,
+      "p95": 13.310434,
+      "errors": 0
+    },
+    {
+      "second": 28,
+      "rps": 1025,
+      "p95": 42.622118,
+      "errors": 0
+    },
+    {
+      "second": 29,
+      "rps": 1022,
+      "p95": 19.381788,
+      "errors": 0
+    },
+    {
+      "second": 30,
+      "rps": 985,
+      "p95": 10.978574,
+      "errors": 0
+    }
+  ],
+  "logs": [],
+  "finishedAt": 1791459596461,
+  "exitCode": 0,
+  "summary": {
+    "scenario": "mixed",
+    "requestedRps": 1000,
+    "durationSeconds": 30,
+    "requests": 30001,
+    "achievedRps": 999.3665701820255,
+    "errorRate": 0,
+    "checkFailures": 0,
+    "p95Ms": 61.829834,
+    "p99Ms": 141.162142,
+    "droppedIterations": 0,
+    "thresholdsPassed": true,
+    "status": "passed",
+    "note": "Успех требует ошибок <1%, checks >99%, p95 <250мс, p99 <750мс и dropped=0. Сравните achievedRps с requestedRps."
+  }
+}

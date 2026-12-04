@@ -1,0 +1,400 @@
+{
+  "id": "4716aa85-a75c-4ce6-aaf7-08d8974b861c",
+  "config": {
+    "rate": 1000,
+    "duration": 60,
+    "scenario": "mixed",
+    "vus": 300
+  },
+  "startedAt": 1791460236630,
+  "status": "passed",
+  "errors": 0,
+  "checkFailures": 0,
+  "dropped": 0,
+  "series": [
+    {
+      "second": 0,
+      "rps": 37,
+      "p95": 15.51222,
+      "errors": 0
+    },
+    {
+      "second": 1,
+      "rps": 1012,
+      "p95": 44.792442,
+      "errors": 0
+    },
+    {
+      "second": 2,
+      "rps": 1012,
+      "p95": 26.680879,
+      "errors": 0
+    },
+    {
+      "second": 3,
+      "rps": 1000,
+      "p95": 15.069347,
+      "errors": 0
+    },
+    {
+      "second": 4,
+      "rps": 963,
+      "p95": 28.431508,
+      "errors": 0
+    },
+    {
+      "second": 5,
+      "rps": 1037,
+      "p95": 71.485272,
+      "errors": 0
+    },
+    {
+      "second": 6,
+      "rps": 1000,
+      "p95": 24.756748,
+      "errors": 0
+    },
+    {
+      "second": 7,
+      "rps": 999,
+      "p95": 33.605566,
+      "errors": 0
+    },
+    {
+      "second": 8,
+      "rps": 998,
+      "p95": 20.108207,
+      "errors": 0
+    },
+    {
+      "second": 9,
+      "rps": 1000,
+      "p95": 52.207475,
+      "errors": 0
+    },
+    {
+      "second": 10,
+      "rps": 1004,
+      "p95": 19.088344,
+      "errors": 0
+    },
+    {
+      "second": 11,
+      "rps": 985,
+      "p95": 14.817783,
+      "errors": 0
+    },
+    {
+      "second": 12,
+      "rps": 999,
+      "p95": 104.552438,
+      "errors": 0
+    },
+    {
+      "second": 13,
+      "rps": 995,
+      "p95": 34.380682,
+      "errors": 0
+    },
+    {
+      "second": 14,
+      "rps": 955,
+      "p95": 88.739031,
+      "errors": 0
+    },
+    {
+      "second": 15,
+      "rps": 950,
+      "p95": 126.580892,
+      "errors": 0
+    },
+    {
+      "second": 16,
+      "rps": 1035,
+      "p95": 53.266612,
+      "errors": 0
+    },
+    {
+      "second": 17,
+      "rps": 1064,
+      "p95": 30.745637,
+      "errors": 0
+    },
+    {
+      "second": 18,
+      "rps": 984,
+      "p95": 26.418223,
+      "errors": 0
+    },
+    {
+      "second": 19,
+      "rps": 1005,
+      "p95": 61.022609,
+      "errors": 0
+    },
+    {
+      "second": 20,
+      "rps": 1019,
+      "p95": 18.268898,
+      "errors": 0
+    },
+    {
+      "second": 21,
+      "rps": 1000,
+      "p95": 19.494223,
+      "errors": 0
+    },
+    {
+      "second": 22,
+      "rps": 994,
+      "p95": 22.59376,
+      "errors": 0
+    },
+    {
+      "second": 23,
+      "rps": 1013,
+      "p95": 27.596399,
+      "errors": 0
+    },
+    {
+      "second": 24,
+      "rps": 990,
+      "p95": 71.05762,
+      "errors": 0
+    },
+    {
+      "second": 25,
+      "rps": 1010,
+      "p95": 48.452426,
+      "errors": 0
+    },
+    {
+      "second": 26,
+      "rps": 1004,
+      "p95": 21.063711,
+      "errors": 0
+    },
+    {
+      "second": 27,
+      "rps": 997,
+      "p95": 19.750535,
+      "errors": 0
+    },
+    {
+      "second": 28,
+      "rps": 1002,
+      "p95": 25.816069,
+      "errors": 0
+    },
+    {
+      "second": 29,
+      "rps": 995,
+      "p95": 31.734741,
+      "errors": 0
+    },
+    {
+      "second": 30,
+      "rps": 1005,
+      "p95": 22.866817,
+      "errors": 0
+    },
+    {
+      "second": 31,
+      "rps": 1000,
+      "p95": 17.285541,
+      "errors": 0
+    },
+    {
+      "second": 32,
+      "rps": 999,
+      "p95": 12.191042,
+      "errors": 0
+    },
+    {
+      "second": 33,
+      "rps": 990,
+      "p95": 43.624213,
+      "errors": 0
+    },
+    {
+      "second": 34,
+      "rps": 1005,
+      "p95": 30.080271,
+      "errors": 0
+    },
+    {
+      "second": 35,
+      "rps": 869,
+      "p95": 99.947977,
+      "errors": 0
+    },
+    {
+      "second": 36,
+      "rps": 1093,
+      "p95": 108.265315,
+      "errors": 0
+    },
+    {
+      "second": 37,
+      "rps": 1022,
+      "p95": 66.888384,
+      "errors": 0
+    },
+    {
+      "second": 38,
+      "rps": 1005,
+      "p95": 42.574482,
+      "errors": 0
+    },
+    {
+      "second": 39,
+      "rps": 1013,
+      "p95": 18.169894,
+      "errors": 0
+    },
+    {
+      "second": 40,
+      "rps": 988,
+      "p95": 19.415968,
+      "errors": 0
+    },
+    {
+      "second": 41,
+      "rps": 1011,
+      "p95": 26.38024,
+      "errors": 0
+    },
+    {
+      "second": 42,
+      "rps": 1001,
+      "p95": 64.487279,
+      "errors": 0
+    },
+    {
+      "second": 43,
+      "rps": 1001,
+      "p95": 28.67711,
+      "errors": 0
+    },
+    {
+      "second": 44,
+      "rps": 999,
+      "p95": 12.532937,
+      "errors": 0
+    },
+    {
+      "second": 45,
+      "rps": 998,
+      "p95": 104.30694,
+      "errors": 0
+    },
+    {
+      "second": 46,
+      "rps": 1006,
+      "p95": 40.337995,
+      "errors": 0
+    },
+    {
+      "second": 47,
+      "rps": 999,
+      "p95": 25.871969,
+      "errors": 0
+    },
+    {
+      "second": 48,
+      "rps": 1001,
+      "p95": 35.336656,
+      "errors": 0
+    },
+    {
+      "second": 49,
+      "rps": 1000,
+      "p95": 14.999186,
+      "errors": 0
+    },
+    {
+      "second": 50,
+      "rps": 995,
+      "p95": 24.355747,
+      "errors": 0
+    },
+    {
+      "second": 51,
+      "rps": 978,
+      "p95": 24.19442,
+      "errors": 0
+    },
+    {
+      "second": 52,
+      "rps": 986,
+      "p95": 33.612948,
+      "errors": 0
+    },
+    {
+      "second": 53,
+      "rps": 1041,
+      "p95": 33.659127,
+      "errors": 0
+    },
+    {
+      "second": 54,
+      "rps": 976,
+      "p95": 73.260943,
+      "errors": 0
+    },
+    {
+      "second": 55,
+      "rps": 993,
+      "p95": 149.383185,
+      "errors": 0
+    },
+    {
+      "second": 56,
+      "rps": 1033,
+      "p95": 28.047109,
+      "errors": 0
+    },
+    {
+      "second": 57,
+      "rps": 996,
+      "p95": 80.835876,
+      "errors": 0
+    },
+    {
+      "second": 58,
+      "rps": 1006,
+      "p95": 13.344862,
+      "errors": 0
+    },
+    {
+      "second": 59,
+      "rps": 996,
+      "p95": 25.351153,
+      "errors": 0
+    },
+    {
+      "second": 60,
+      "rps": 937,
+      "p95": 12.961777,
+      "errors": 0
+    }
+  ],
+  "logs": [],
+  "finishedAt": 1791460297372,
+  "exitCode": 0,
+  "summary": {
+    "scenario": "mixed",
+    "requestedRps": 1000,
+    "durationSeconds": 60,
+    "requests": 60000,
+    "achievedRps": 999.9536859117608,
+    "errorRate": 0,
+    "checkFailures": 0,
+    "p95Ms": 43.2393984,
+    "p99Ms": 103.97468876000012,
+    "droppedIterations": 0,
+    "thresholdsPassed": true,
+    "status": "passed",
+    "note": "Успех требует ошибок <1%, checks >99%, p95 <250мс, p99 <750мс и dropped=0. Сравните achievedRps с requestedRps."
+  }
+}

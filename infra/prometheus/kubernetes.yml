@@ -1,0 +1,16 @@
+global: {scrape_interval: 5s}
+scrape_configs:
+  - job_name: spring-and-loadlab
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [foodlab]}
+    relabel_configs:
+      - {source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape], action: keep, regex: "true"}
+      - {source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path], target_label: __metrics_path__, regex: "(.+)"}
+      - source_labels: [__meta_kubernetes_pod_ip, __meta_kubernetes_pod_annotation_prometheus_io_port]
+        target_label: __address__
+        regex: '(.+);(.+)'
+        replacement: '$1:$2'
+      - {source_labels: [__meta_kubernetes_pod_name], target_label: pod}
+  - job_name: rabbitmq
+    static_configs: [{targets: [rabbitmq:15692]}]

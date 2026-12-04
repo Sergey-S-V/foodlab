@@ -1,0 +1,5 @@
+# В override включаем jar, который основной .dockerignore скрывает.
+*
+!target/
+target/*
+!target/foodlab-1.0.0.jar

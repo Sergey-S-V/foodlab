@@ -1,0 +1,9 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+  "building": false,
+  "duration": 286195,
+  "number": 10,
+  "result": "SUCCESS",
+  "timestamp": 1791465079092,
+  "url": "http://localhost:8082/job/foodlab/job/main/10/"
+}

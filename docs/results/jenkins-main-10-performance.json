@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "summary": {
+    "scenario": "mixed",
+    "requestedRps": 1000,
+    "durationSeconds": 30,
+    "requests": 30001,
+    "achievedRps": 999.1416471389279,
+    "errorRate": 0,
+    "checkFailures": 0,
+    "p95Ms": 60.154808,
+    "p99Ms": 200.949661,
+    "droppedIterations": 0,
+    "thresholdsPassed": true,
+    "generator": "k6 process in Jenkins, outside kind pods"
+  }
+}

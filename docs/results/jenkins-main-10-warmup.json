@@ -1,0 +1,14 @@
+{
+  "scenario": "mixed",
+  "requestedRps": 1000,
+  "durationSeconds": 120,
+  "requests": 113251,
+  "achievedRps": 943.753141267562,
+  "errorRate": 0,
+  "checkFailures": 0,
+  "p95Ms": 450.692418,
+  "p99Ms": 754.2579845,
+  "droppedIterations": 6750,
+  "thresholdsPassed": false,
+  "generator": "k6 process in Jenkins, outside kind pods"
+}

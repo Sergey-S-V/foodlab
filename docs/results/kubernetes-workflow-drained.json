@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-10-08T16:19:07.2840733+03:00",
+  "target": "http://localhost:18080",
+  "stats": {
+    "statuses": [
+      {
+        "status": "DELIVERED",
+        "count": 44724
+      }
+    ],
+    "projectionLagSeconds": 0.0,
+    "readOrders": 44724,
+    "outboxPending": 0
+  }
+}
